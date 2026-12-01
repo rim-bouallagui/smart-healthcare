@@ -1,0 +1,16 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>tn.enicar.health</groupId>
+  <artifactId>smart-healthcare</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>soap-service</module>
+    <module>rest-service</module>
+    <module>graphql-service</module>
+    <module>grpc-service</module>
+    <module>orchestrator</module>
+    <module>api-gateway</module>
+    <module>sensor-simulator</module>
+  </modules>
+</project>
