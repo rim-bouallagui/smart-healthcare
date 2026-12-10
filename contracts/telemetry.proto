@@ -1,0 +1,31 @@
+syntax = "proto3";
+package health.telemetry;
+option java_multiple_files = true;
+option java_package = "tn.enicar.health.telemetry";
+
+service TelemetryService {
+  // Le capteur envoie un flux de mesures, reçoit un résumé à la fin
+  rpc StreamVitals (stream VitalSign) returns (StreamSummary);
+  // L'orchestrateur s'abonne aux alertes critiques (flux serveur)
+  rpc SubscribeAlerts (AlertFilter) returns (stream Alert);
+}
+
+message VitalSign {
+  string patient_id = 1;
+  int32 heart_rate = 2;
+  int32 spo2 = 3;
+  double temperature = 4;
+  bool fall_detected = 5;
+  int64 timestamp = 6;
+}
+
+message StreamSummary { int32 received = 1; int32 alerts_raised = 2; }
+message AlertFilter { string patient_id = 1; } // vide = tous les patients
+
+message Alert {
+  string alert_id = 1;
+  string patient_id = 2;
+  string type = 3;      // TACHYCARDIE, BRADYCARDIE, HYPOXIE, CHUTE
+  string severity = 4;  // CRITICAL
+  VitalSign vitals = 5;
+}
