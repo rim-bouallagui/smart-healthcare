@@ -1,0 +1,46 @@
+enum Risque { FAIBLE MOYEN ELEVE }
+
+type Patient {
+  id: ID!
+  nom: String!
+  prenom: String!
+  age: Int!
+  service: String!
+  pathologie: String!
+  risque: Risque!
+  numCnam: String!
+  constantes(limit: Int = 1): [Constante!]!
+  alertes(limit: Int = 5): [Alerte!]!
+  traitement: [String!]!
+  historiqueSoins(limit: Int = 10): [Soin!]!
+}
+
+type Constante {
+  timestamp: String!
+  frequenceCardiaque: Int!
+  spo2: Int!
+  temperature: Float!
+}
+
+type Alerte {
+  id: ID!
+  type: String!
+  severite: String!
+  message: String
+  timestamp: String!
+}
+
+type Soin {
+  date: String!
+  acte: String!
+  medecin: String!
+}
+
+type Query {
+  patient(id: ID!): Patient
+  patients(service: String, pathologie: String, risque: Risque): [Patient!]!
+}
+
+type Mutation {
+  ajouterAlerte(patientId: ID!, type: String!, severite: String!, message: String): Alerte!
+}
