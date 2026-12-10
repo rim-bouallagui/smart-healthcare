@@ -1,0 +1,69 @@
+name: smart-healthcare
+
+services:
+  rest-service:
+    build: ./rest-service
+    ports: ["8082:8082"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  soap-service:
+    build: ./soap-service
+    ports: ["8081:8081"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  graphql-service:
+    build: ./graphql-service
+    ports: ["8083:8083"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  grpc-service:
+    build:
+      context: .
+      dockerfile: grpc-service/Dockerfile
+    ports: ["9090:9090"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+    ports: ["8085:8085"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+      ORCHESTRATOR_GRPC_HOST: grpc-service
+      ORCHESTRATOR_REST_URL: http://rest-service:8082
+      ORCHESTRATOR_SOAP_URL: http://soap-service:8081/ws
+      ORCHESTRATOR_GRAPHQL_URL: http://graphql-service:8083/graphql
+    depends_on: [rest-service, soap-service, graphql-service, grpc-service]
+
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+      GATEWAY_REST_URI: http://rest-service:8082
+      GATEWAY_SOAP_URI: http://soap-service:8081
+      GATEWAY_GRAPHQL_URI: http://graphql-service:8083
+      GATEWAY_ORCHESTRATOR_URI: http://orchestrator:8085
+    depends_on: [rest-service, soap-service, graphql-service, orchestrator]
+
+  web-client:
+    build: ./web-client
+    ports: ["3000:80"]
+    depends_on: [api-gateway]
+
+  # Capteur virtuel : lancé à la demande pour la démo (profil "demo")
+  sensor-simulator:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: sensor-simulator/Dockerfile
+    restart: "no"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+      SENSOR_HOST: grpc-service
+    depends_on: [grpc-service]
