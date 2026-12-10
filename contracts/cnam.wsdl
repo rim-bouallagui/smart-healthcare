@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://enicar.tn/health/cnam" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://enicar.tn/health/cnam" targetNamespace="http://enicar.tn/health/cnam">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://enicar.tn/health/cnam">
+
+  <!-- verifierDroitsCNAM -->
+  <xs:element name="VerifierDroitsCNAMRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="VerifierDroitsCNAMResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="droitsOuverts" type="xs:boolean"/>
+      <xs:element name="tauxRemboursement" type="xs:int"/>
+      <xs:element name="motif" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <!-- emettreFeuilleDeSoins -->
+  <xs:element name="EmettreFeuilleDeSoinsRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+      <xs:element name="medecin" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="EmettreFeuilleDeSoinsResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="accepte" type="xs:boolean"/>
+      <xs:element name="motif" type="xs:string"/>
+      <xs:element minOccurs="0" name="feuille" type="tns:FeuilleDeSoins"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <!-- consulterHistorique -->
+  <xs:element name="ConsulterHistoriqueRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="ConsulterHistoriqueResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="feuille" type="tns:FeuilleDeSoins"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="FeuilleDeSoins">
+    <xs:sequence>
+      <xs:element name="numero" type="xs:string"/>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+      <xs:element name="libelle" type="xs:string"/>
+      <xs:element name="medecin" type="xs:string"/>
+      <xs:element name="date" type="xs:string"/>
+      <xs:element name="montant" type="xs:double"/>
+      <xs:element name="tauxRemboursement" type="xs:int"/>
+      <xs:element name="montantRembourse" type="xs:double"/>
+      <xs:element name="statut" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="ConsulterHistoriqueResponse">
+    <wsdl:part element="tns:ConsulterHistoriqueResponse" name="ConsulterHistoriqueResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="EmettreFeuilleDeSoinsRequest">
+    <wsdl:part element="tns:EmettreFeuilleDeSoinsRequest" name="EmettreFeuilleDeSoinsRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="EmettreFeuilleDeSoinsResponse">
+    <wsdl:part element="tns:EmettreFeuilleDeSoinsResponse" name="EmettreFeuilleDeSoinsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="VerifierDroitsCNAMRequest">
+    <wsdl:part element="tns:VerifierDroitsCNAMRequest" name="VerifierDroitsCNAMRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="VerifierDroitsCNAMResponse">
+    <wsdl:part element="tns:VerifierDroitsCNAMResponse" name="VerifierDroitsCNAMResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ConsulterHistoriqueRequest">
+    <wsdl:part element="tns:ConsulterHistoriqueRequest" name="ConsulterHistoriqueRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="CnamPort">
+    <wsdl:operation name="ConsulterHistorique">
+      <wsdl:input message="tns:ConsulterHistoriqueRequest" name="ConsulterHistoriqueRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:ConsulterHistoriqueResponse" name="ConsulterHistoriqueResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmettreFeuilleDeSoins">
+      <wsdl:input message="tns:EmettreFeuilleDeSoinsRequest" name="EmettreFeuilleDeSoinsRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:EmettreFeuilleDeSoinsResponse" name="EmettreFeuilleDeSoinsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifierDroitsCNAM">
+      <wsdl:input message="tns:VerifierDroitsCNAMRequest" name="VerifierDroitsCNAMRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:VerifierDroitsCNAMResponse" name="VerifierDroitsCNAMResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CnamPortSoap11" type="tns:CnamPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ConsulterHistorique">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="ConsulterHistoriqueRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ConsulterHistoriqueResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmettreFeuilleDeSoins">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="EmettreFeuilleDeSoinsRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="EmettreFeuilleDeSoinsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifierDroitsCNAM">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="VerifierDroitsCNAMRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="VerifierDroitsCNAMResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CnamPortService">
+    <wsdl:port binding="tns:CnamPortSoap11" name="CnamPortSoap11">
+      <soap:address location="http://localhost:8081/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

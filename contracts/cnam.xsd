@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://enicar.tn/health/cnam"
+           targetNamespace="http://enicar.tn/health/cnam"
+           elementFormDefault="qualified">
+
+  <!-- verifierDroitsCNAM -->
+  <xs:element name="VerifierDroitsCNAMRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="VerifierDroitsCNAMResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="droitsOuverts" type="xs:boolean"/>
+      <xs:element name="tauxRemboursement" type="xs:int"/>
+      <xs:element name="motif" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <!-- emettreFeuilleDeSoins -->
+  <xs:element name="EmettreFeuilleDeSoinsRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+      <xs:element name="medecin" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="EmettreFeuilleDeSoinsResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="accepte" type="xs:boolean"/>
+      <xs:element name="motif" type="xs:string"/>
+      <xs:element name="feuille" type="tns:FeuilleDeSoins" minOccurs="0"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <!-- consulterHistorique -->
+  <xs:element name="ConsulterHistoriqueRequest">
+    <xs:complexType><xs:sequence>
+      <xs:element name="numCnam" type="xs:string"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="ConsulterHistoriqueResponse">
+    <xs:complexType><xs:sequence>
+      <xs:element name="feuille" type="tns:FeuilleDeSoins" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="FeuilleDeSoins">
+    <xs:sequence>
+      <xs:element name="numero" type="xs:string"/>
+      <xs:element name="numCnam" type="xs:string"/>
+      <xs:element name="codeActe" type="xs:string"/>
+      <xs:element name="libelle" type="xs:string"/>
+      <xs:element name="medecin" type="xs:string"/>
+      <xs:element name="date" type="xs:string"/>
+      <xs:element name="montant" type="xs:double"/>
+      <xs:element name="tauxRemboursement" type="xs:int"/>
+      <xs:element name="montantRembourse" type="xs:double"/>
+      <xs:element name="statut" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
