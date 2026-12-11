@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BASE, del, get, gql, listenAlerts, post, put } from "./api";
+import { SoundToggle, VitalsChart, alarm } from "./extras";
+import "./enhance.css";
 
 const fmt = (s) => (s ? new Date(s).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "");
 const cls = (s) => (s === "OK" || s === "PRISE_EN_CHARGE" || s === "CONFIRME" ? "ok" : s === "ERREUR" ? "bad" : "warn");
@@ -22,11 +24,13 @@ function Fiche({ i }) {
         <div><b>{i.spo2} %</b><span>SpO2</span></div>
       </div>
 
+      <VitalsChart constantes={d?.constantes} fc={i.frequenceCardiaque} spo2={i.spo2} />
+
       <h3>Déroulement du workflow</h3>
       <ol className="steps">
         {(i.etapes || []).map((e, k) => (
           <li key={k}>
-            <span className="proto">{e.protocole}</span>
+            <span className={`proto p-${e.protocole}`}>{e.protocole}</span>
             <span>{e.etape}<span className="detail">{e.detail}</span></span>
             <span className={`badge ${cls(e.statut)}`}>{e.statut}</span>
           </li>
@@ -174,6 +178,7 @@ function Doctor({ onLive }) {
         setSelId((s) => s ?? sorted[0]?.alerteId ?? null);
       } else if (novel.length) {
         setFresh(novel[0].alerteId);
+        alarm(novel[0].severite);
         setSelId(novel[0].alerteId);
       }
       setError("");
@@ -206,7 +211,7 @@ function Doctor({ onLive }) {
     <>
       {error && <div className="err">{error}</div>}
       {freshItem && (
-        <div className="banner" role="alert">
+        <div className="banner blink" role="alert">
           <span>Nouvelle alerte {freshItem.type} : {nom(freshItem.dossier) || `patient ${freshItem.patientId}`}, FC {freshItem.frequenceCardiaque}, SpO2 {freshItem.spo2} %</span>
           <button onClick={() => setFresh(null)}>Vu</button>
         </div>
@@ -477,6 +482,7 @@ export default function App() {
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>
           ))}
         </nav>
+        <SoundToggle />
         <span className="live"><span className={`dot ${live ? "on" : ""}`} />{live ? "Flux d'alertes connecté" : "Flux d'alertes déconnecté"}</span>
       </header>
       <main>

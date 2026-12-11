@@ -31,7 +31,7 @@ public class DataStore {
 
         String[][] docs = {{"Dr Hammami", "Cardiologie"}, {"Dr Jlassi", "Médecine générale"}};
         LocalDateTime base = LocalDate.now().plusDays(1).atTime(LocalTime.of(9, 0));
-        for (long i = 1; i <= 6; i++) {
+        for (long i = 1; i <= 40; i++) {
             String[] d = docs[(int) (i % 2)];
             creneaux.put(i, new Creneau(i, d[0], d[1], base.plusMinutes(30 * (i - 1)), true));
         }
